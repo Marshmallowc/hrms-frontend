@@ -17,6 +17,8 @@ const messages = {
         approve: '通过',
         reject: '拒绝',
         close: '关闭',
+        success: '成功',
+        error: '失败',
 
         // 导航
         dashboard: '仪表盘',
@@ -156,6 +158,8 @@ const messages = {
         approve: 'Approve',
         reject: 'Reject',
         close: 'Close',
+        success: 'Success',
+        error: 'Error',
 
         // Navigation
         dashboard: 'Dashboard',

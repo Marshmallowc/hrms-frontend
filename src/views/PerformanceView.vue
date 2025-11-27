@@ -173,12 +173,14 @@
 import { ref, onMounted, computed } from 'vue';
 import { useAuthStore } from '../stores/auth';
 import { useI18n } from '../utils/i18n';
+import { useToast } from '../utils/toast';
 import api from '../utils/api';
 import FormInput from '../components/common/FormInput.vue';
 import FormSelect from '../components/common/FormSelect.vue';
 
 const authStore = useAuthStore();
 const { t } = useI18n();
+const { success, error } = useToast();
 const reviews = ref([]);
 const employees = ref([]);
 const showAddModal = ref(false);
@@ -224,20 +226,21 @@ const fetchEmployees = async () => {
 
 const handleSubmit = async () => {
   if (formData.value.rating === 0) {
-    alert('Please select a rating');
+    error(t('selectRating')); // Assuming 'selectRating' is a translation key for "Please select a rating"
     return;
   }
-
-  loading.value = true;
   try {
+    loading.value = true;
     await api.post('/performance', formData.value);
+    success(t('saveReview') + ' ' + t('success'));
+    closeModal(); // Use existing closeModal function
     await fetchReviews();
-    closeModal();
-  } catch (error) {
-    console.error('Error saving review:', error);
-    alert('Failed to save review');
+  } catch (err) {
+    console.error('Error creating review:', err);
+    error(err.response?.data?.error || t('error'));
+  } finally {
+    loading.value = false;
   }
-  loading.value = false;
 };
 
 const viewReview = (review) => {

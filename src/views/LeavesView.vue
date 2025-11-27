@@ -114,12 +114,14 @@
 import { ref, onMounted, computed } from 'vue';
 import { useAuthStore } from '../stores/auth';
 import { useI18n } from '../utils/i18n';
+import { useToast } from '../utils/toast';
 import api from '../utils/api';
 import FormInput from '../components/common/FormInput.vue';
 import FormSelect from '../components/common/FormSelect.vue';
 
 const authStore = useAuthStore();
 const { t } = useI18n();
+const { success, error } = useToast();
 const leaves = ref([]);
 const showRequestModal = ref(false);
 const loading = ref(false);
@@ -148,23 +150,28 @@ const fetchLeaves = async () => {
 };
 
 const handleSubmit = async () => {
-  loading.value = true;
   try {
+    loading.value = true;
     await api.post('/leaves', formData.value);
-    await fetchLeaves();
+    success(t('submitRequest') + ' ' + t('success'));
     closeModal();
-  } catch (error) {
-    console.error('Error submitting leave request:', error);
+    await fetchLeaves();
+  } catch (err) {
+    console.error('Error submitting leave request:', err);
+    error(err.response?.data?.error || t('error'));
+  } finally {
+    loading.value = false;
   }
-  loading.value = false;
 };
 
 const updateLeaveStatus = async (id, status) => {
   try {
     await api.put(`/leaves/${id}`, { status });
+    success(t(status) + ' ' + t('success'));
     await fetchLeaves();
-  } catch (error) {
-    console.error('Error updating leave status:', error);
+  } catch (err) {
+    console.error('Error updating leave status:', err);
+    error(err.response?.data?.error || t('error'));
   }
 };
 

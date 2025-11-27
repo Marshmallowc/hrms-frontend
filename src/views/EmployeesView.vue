@@ -122,12 +122,14 @@
 import { ref, onMounted, computed } from 'vue';
 import { useAuthStore } from '../stores/auth';
 import { useI18n } from '../utils/i18n';
+import { useToast } from '../utils/toast';
 import api from '../utils/api';
 import FormInput from '../components/common/FormInput.vue';
 import FormSelect from '../components/common/FormSelect.vue';
 
 const authStore = useAuthStore();
 const { t, locale } = useI18n();
+const { success, error } = useToast();
 const employees = ref([]);
 const showAddModal = ref(false);
 const editingEmployee = ref(null);
@@ -167,19 +169,23 @@ const fetchEmployees = async () => {
 };
 
 const handleSubmit = async () => {
-  loading.value = true;
   try {
+    loading.value = true;
     if (editingEmployee.value) {
       await api.put(`/employees/${editingEmployee.value.id}`, formData.value);
+      success(t('edit') + ' ' + t('employee') + ' ' + t('success'));
     } else {
       await api.post('/employees', formData.value);
+      success(t('add') + ' ' + t('employee') + ' ' + t('success'));
     }
-    await fetchEmployees();
     closeModal();
-  } catch (error) {
-    console.error('Error saving employee:', error);
+    await fetchEmployees();
+  } catch (err) {
+    console.error('Error saving employee:', err);
+    error(err.response?.data?.error || t('error'));
+  } finally {
+    loading.value = false;
   }
-  loading.value = false;
 };
 
 const editEmployee = (employee) => {
