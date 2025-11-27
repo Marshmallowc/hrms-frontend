@@ -1,0 +1,300 @@
+import { ref } from 'vue';
+
+const currentLocale = ref(localStorage.getItem('locale') || 'zh');
+
+const messages = {
+    zh: {
+        // 通用
+        logout: '退出登录',
+        loading: '加载中...',
+        save: '保存',
+        cancel: '取消',
+        submit: '提交',
+        edit: '编辑',
+        delete: '删除',
+        add: '添加',
+        view: '查看',
+        approve: '通过',
+        reject: '拒绝',
+        close: '关闭',
+
+        // 导航
+        dashboard: '仪表盘',
+        employees: '员工管理',
+        leaves: '请假管理',
+        myLeaves: '我的请假',
+        performance: '绩效管理',
+        myPerformance: '我的绩效',
+        attendance: '考勤管理',
+        myAttendance: '我的考勤',
+
+        // 角色
+        admin: '管理员',
+        manager: '经理',
+        employee: '员工',
+
+        // Dashboard
+        welcomeBack: '欢迎回来',
+        totalEmployees: '员工总数',
+        pendingLeaves: '待审批请假',
+        pendingLeaveRequests: '待审批请假申请',
+        approvedLeaves: '已批准请假',
+        avgPerformance: '平均绩效',
+        avgPerformanceRating: '平均绩效评分',
+        todayAttendance: '今日出勤率',
+        todayAttendanceRate: '今日出勤率',
+        daysWorked: '本月工作天数',
+        daysWorkedThisMonth: '本月工作天数',
+        quickActions: '快速操作',
+        manageEmployees: '管理员工',
+        leaveRequests: '请假申请',
+        performanceReviews: '绩效评价',
+        attendanceTracking: '考勤追踪',
+
+        // Employees
+        employeeManagement: '员工管理',
+        manageEmployeeRecords: '管理员工档案和信息',
+        addEmployee: '添加员工',
+        editEmployee: '编辑员工',
+        name: '姓名',
+        department: '部门',
+        position: '职位',
+        hireDate: '入职日期',
+        salary: '薪资',
+        status: '状态',
+        actions: '操作',
+        noEmployeesFound: '未找到员工',
+        fullName: '姓名',
+        active: '在职',
+        inactive: '离职',
+
+        // Leaves
+        leaveManagement: '请假管理',
+        requestAndManage: '申请和管理员工请假',
+        requestLeave: '申请请假',
+        leaveType: '请假类型',
+        startDate: '开始日期',
+        endDate: '结束日期',
+        reason: '原因',
+        annual: '年假',
+        sick: '病假',
+        personal: '事假',
+        unpaid: '无薪假',
+        pending: '待审批',
+        approved: '已批准',
+        rejected: '已拒绝',
+        noLeaveRequests: '没有请假记录',
+        submitting: '提交中...',
+        submitRequest: '提交申请',
+
+        // Performance
+        performanceReviews: '绩效评价',
+        viewYourPerformance: '查看您的绩效评价',
+        manageEmployeePerformance: '管理员工绩效',
+        addReview: '添加评价',
+        addPerformanceReview: '添加绩效评价',
+        employee: '员工',
+        period: '评价周期',
+        rating: '评分',
+        reviewer: '评价人',
+        date: '日期',
+        viewDetails: '查看详情',
+        noPerformanceReviews: '没有绩效评价记录',
+        reviewPeriod: '评价周期',
+        goals: '目标',
+        feedback: '反馈',
+        saveReview: '保存评价',
+        saving: '保存中...',
+        performanceReviewDetails: '绩效评价详情',
+
+        // Attendance
+        attendanceTracking: '考勤管理',
+        trackYourAttendance: '追踪您的考勤',
+        monitorEmployeeAttendance: '监控员工考勤',
+        clockIn: '签到',
+        clockOut: '签退',
+        todayAttendance: '今日考勤',
+        clockInTime: '签到时间',
+        clockOutTime: '签退时间',
+        totalHours: '总工时',
+        notYet: '未签退',
+        present: '正常',
+        late: '迟到',
+        absent: '缺勤',
+        halfDay: '半天',
+        noAttendanceRecords: '没有考勤记录',
+
+        // Auth
+        signIn: '登录',
+        signInToAccount: '登录您的账号',
+        email: '邮箱',
+        password: '密码',
+        signingIn: '登录中...',
+        dontHaveAccount: '还没有账号？',
+        registerHere: '点击注册',
+        createAccount: '创建账号',
+        register: '注册',
+        username: '用户名',
+        confirmPassword: '确认密码',
+        role: '角色',
+        registering: '注册中...',
+        alreadyHaveAccount: '已有账号？',
+        signInHere: '点击登录',
+    },
+
+    en: {
+        // Common
+        logout: 'Logout',
+        loading: 'Loading...',
+        save: 'Save',
+        cancel: 'Cancel',
+        submit: 'Submit',
+        edit: 'Edit',
+        delete: 'Delete',
+        add: 'Add',
+        view: 'View',
+        approve: 'Approve',
+        reject: 'Reject',
+        close: 'Close',
+
+        // Navigation
+        dashboard: 'Dashboard',
+        employees: 'Employees',
+        leaves: 'Leave Requests',
+        myLeaves: 'My Leaves',
+        performance: 'Performance',
+        myPerformance: 'My Performance',
+        attendance: 'Attendance',
+        myAttendance: 'My Attendance',
+
+        // Roles
+        admin: 'Admin',
+        manager: 'Manager',
+        employee: 'Employee',
+
+        // Dashboard
+        welcomeBack: 'Welcome back',
+        totalEmployees: 'Total Employees',
+        pendingLeaves: 'Pending Leaves',
+        pendingLeaveRequests: 'Pending Leave Requests',
+        approvedLeaves: 'Approved Leaves',
+        avgPerformance: 'Avg Performance',
+        avgPerformanceRating: 'Avg Performance Rating',
+        todayAttendance: "Today's Attendance",
+        todayAttendanceRate: "Today's Attendance Rate",
+        daysWorked: 'Days Worked',
+        daysWorkedThisMonth: 'Days Worked This Month',
+        quickActions: 'Quick Actions',
+        manageEmployees: 'Manage Employees',
+        leaveRequests: 'Leave Requests',
+        performanceReviews: 'Performance Reviews',
+        attendanceTracking: 'Attendance Tracking',
+
+        // Employees
+        employeeManagement: 'Employee Management',
+        manageEmployeeRecords: 'Manage employee records and information',
+        addEmployee: 'Add Employee',
+        editEmployee: 'Edit Employee',
+        name: 'Name',
+        department: 'Department',
+        position: 'Position',
+        hireDate: 'Hire Date',
+        salary: 'Salary',
+        status: 'Status',
+        actions: 'Actions',
+        noEmployeesFound: 'No employees found',
+        fullName: 'Full Name',
+        active: 'Active',
+        inactive: 'Inactive',
+
+        // Leaves
+        leaveManagement: 'Leave Management',
+        requestAndManage: 'Request and manage employee leave',
+        requestLeave: 'Request Leave',
+        leaveType: 'Leave Type',
+        startDate: 'Start Date',
+        endDate: 'End Date',
+        reason: 'Reason',
+        annual: 'Annual Leave',
+        sick: 'Sick Leave',
+        personal: 'Personal Leave',
+        unpaid: 'Unpaid Leave',
+        pending: 'Pending',
+        approved: 'Approved',
+        rejected: 'Rejected',
+        noLeaveRequests: 'No leave requests found',
+        submitting: 'Submitting...',
+        submitRequest: 'Submit Request',
+
+        // Performance
+        performanceReviews: 'Performance Reviews',
+        viewYourPerformance: 'View your performance reviews',
+        manageEmployeePerformance: 'Manage employee performance',
+        addReview: 'Add Review',
+        addPerformanceReview: 'Add Performance Review',
+        employee: 'Employee',
+        period: 'Period',
+        rating: 'Rating',
+        reviewer: 'Reviewer',
+        date: 'Date',
+        viewDetails: 'View Details',
+        noPerformanceReviews: 'No performance reviews found',
+        reviewPeriod: 'Review Period',
+        goals: 'Goals',
+        feedback: 'Feedback',
+        saveReview: 'Save Review',
+        saving: 'Saving...',
+        performanceReviewDetails: 'Performance Review Details',
+
+        // Attendance
+        attendanceTracking: 'Attendance Tracking',
+        trackYourAttendance: 'Track your attendance',
+        monitorEmployeeAttendance: 'Monitor employee attendance',
+        clockIn: 'Clock In',
+        clockOut: 'Clock Out',
+        todayAttendance: "Today's Attendance",
+        clockInTime: 'Clock In',
+        clockOutTime: 'Clock Out',
+        totalHours: 'Total Hours',
+        notYet: 'Not yet',
+        present: 'Present',
+        late: 'Late',
+        absent: 'Absent',
+        halfDay: 'Half Day',
+        noAttendanceRecords: 'No attendance records found',
+
+        // Auth
+        signIn: 'Sign In',
+        signInToAccount: 'Sign in to your account',
+        email: 'Email',
+        password: 'Password',
+        signingIn: 'Signing in...',
+        dontHaveAccount: "Don't have an account?",
+        registerHere: 'Register here',
+        createAccount: 'Create your account',
+        register: 'Register',
+        username: 'Username',
+        confirmPassword: 'Confirm Password',
+        role: 'Role',
+        registering: 'Creating account...',
+        alreadyHaveAccount: 'Already have an account?',
+        signInHere: 'Sign in here',
+    }
+};
+
+export function useI18n() {
+    const t = (key) => {
+        return messages[currentLocale.value]?.[key] || key;
+    };
+
+    const setLocale = (locale) => {
+        currentLocale.value = locale;
+        localStorage.setItem('locale', locale);
+    };
+
+    return {
+        t,
+        locale: currentLocale,
+        setLocale
+    };
+}

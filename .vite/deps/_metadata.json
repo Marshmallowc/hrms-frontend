@@ -1,0 +1,40 @@
+{
+  "hash": "7e855fcd",
+  "configHash": "5de3917e",
+  "lockfileHash": "c94c66cc",
+  "browserHash": "9faf8571",
+  "optimized": {
+    "vue": {
+      "src": "../../node_modules/.pnpm/vue@3.5.25/node_modules/vue/dist/vue.runtime.esm-bundler.js",
+      "file": "vue.js",
+      "fileHash": "3db9cc30",
+      "needsInterop": false
+    },
+    "pinia": {
+      "src": "../../node_modules/.pnpm/pinia@3.0.4_vue@3.5.25/node_modules/pinia/dist/pinia.mjs",
+      "file": "pinia.js",
+      "fileHash": "845a02fa",
+      "needsInterop": false
+    },
+    "vue-router": {
+      "src": "../../node_modules/.pnpm/vue-router@4.6.3_vue@3.5.25/node_modules/vue-router/dist/vue-router.mjs",
+      "file": "vue-router.js",
+      "fileHash": "5200d27b",
+      "needsInterop": false
+    },
+    "axios": {
+      "src": "../../node_modules/.pnpm/axios@1.13.2/node_modules/axios/index.js",
+      "file": "axios.js",
+      "fileHash": "24d8f6a2",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-OGF7JFM6": {
+      "file": "chunk-OGF7JFM6.js"
+    },
+    "chunk-PZ5AY32C": {
+      "file": "chunk-PZ5AY32C.js"
+    }
+  }
+}
